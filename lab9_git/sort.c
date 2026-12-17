@@ -11,3 +11,4 @@ void bubble_sort(int arr[], int n) {
     }
 }
 // This is bubble sort by LosteN-dev
+// Updated on Dec 17
