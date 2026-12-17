@@ -1,4 +1,13 @@
 # labs
+# Практическое задание 9. Git
+**Студент:** LosteN-dev  
+**Группа:** ИКС-634
+
+## Начальная настройка
+- Создан репозиторий `labs` на GitHub
+- Репозиторий клонирован на локальный компьютер
+- Создана папка `lab9_git` для выполнения задания
+
 ## Оценка 3: Базовые операции
 1. `git status` показал ветку main, чистое дерево.
 2. `git log` — история коммитов.
@@ -40,3 +49,103 @@
 
 <img width="354" height="492" alt="screen-14" src="https://github.com/user-attachments/assets/d0c731c4-e7d8-47e0-8c0a-05978c3c4c7a" />
 
+
+
+## Оценка 4: Staging area и Fast-Forward merge
+
+### Часть 1: Работа с областью индексации (Staging Area)
+
+В этой части мы разбирались, как Git хранит изменения в "корзинке" (staging area) до момента коммита.
+
+**1. Модификация sort.c** — добавил функцию `main()` с массивом `{4, 2, 0}` и вызовом bubble_sort.
+
+**2. Команда `git diff`** (до `git add`):
+> Показывает разницу между файлом на диске и staging area. Видно добавление `#include <stdio.h>`, функции `main()` и массива.
+<img width="442" height="412" alt="Снимок экрана — 2026-12-17 в 17 54 50" src="https://github.com/user-attachments/assets/5bc504e4-552f-48d7-be38-c5c7229824b3" />
+
+**3. Команда `git diff --staged`** (до `git add`):
+> **Пустой вывод!** Потому что в staging area ещё ничего нет — мы не делали `git add`.
+<img width="416" height="56" alt="Снимок экрана — 2026-12-17 в 17 55 14" src="https://github.com/user-attachments/assets/97eb4441-c881-471e-bd49-781dc67f12e5" />
+
+
+**4. После `git add sort.c`:**
+- `git diff` — **пустой** (файл на диске = staging area)
+- `git diff --staged` — показывает все изменения (разница между staging и последним коммитом)
+<img width="411" height="429" alt="Снимок экрана — 2026-12-17 в 17 56 08" src="https://github.com/user-attachments/assets/468f0e09-609e-43f8-aa88-973d0f719f59" />
+
+<img width="522" height="840" alt="Снимок экрана — 2026-12-17 в 17 57 41" src="https://github.com/user-attachments/assets/707e5570-71d1-4516-830d-f929eac845d0" />
+
+
+
+**5. Изменение файла без индексации** — удалил число `2` из массива (стало `{4, 0}`), но НЕ сделал `git add`.
+
+**6. Почему `sort.c` в `git status` ДВАЖДЫ?**
+> Git показал файл в двух разделах:
+> - зеленый `Changes to be committed` — версия с `{4, 2, 0}` (из staging area)
+> - красный `Changes not staged for commit` — версия с `{4, 0}` (с диска)
+> 
+> Это доказывает, что Git хранит staging area и рабочий файл **раздельно**!
+<img width="522" height="214" alt="Снимок экрана — 2026-12-17 в 17 58 15" src="https://github.com/user-attachments/assets/80a7b9ad-d297-41b7-8413-bcf9001cddc3" />
+
+
+**7. Отмена индексации** (`git restore --staged sort.c`):
+> Убрал файл из staging area. Теперь в `git status` он только один раз — красный, в `Changes not staged`.
+<img width="411" height="250" alt="Снимок экрана — 2026-12-17 в 17 58 35" src="https://github.com/user-attachments/assets/4c77deb2-1462-47a1-8c73-0845ec39f224" />
+
+
+**8. Коммит изменений** (`git add` + `git commit -m "Add main function to sort.c"`):
+<img width="552" height="900" alt="Снимок экрана — 2026-12-17 в 18 00 24" src="https://github.com/user-attachments/assets/aa771aba-6c29-4e42-a3e3-ddc80bbb9c4f" />
+
+
+**9. Магия `git restore`** — добавил `printf("hello git\n");` в main(), проверил через `cat`, затем выполнил `git restore sort.c`:
+- До restore: `cat` показывает `printf`
+- После restore: `printf` **исчез**, файл вернулся к состоянию последнего коммита
+> `git restore` отменяет изменения в рабочем каталоге, возвращая файл к последнему коммиту.
+<img width="360" height="48" alt="Снимок экрана — 2026-12-17 в 18 03 46" src="https://github.com/user-attachments/assets/23ba2251-53e6-4f4a-9d17-33a3670baff5" />
+
+<img width="531" height="399" alt="Снимок экрана — 2026-12-17 в 18 04 55" src="https://github.com/user-attachments/assets/8459d63b-7b4a-4346-a73d-0694812a5ec3" />
+
+
+
+
+---
+
+### Часть 2: Ветки и Fast-Forward merge
+
+**Шаг 1-2.** В main создал `greeting.txt`, добавил слово `hello` (два коммита).
+
+<img width="477" height="163" alt="Снимок экрана — 2026-12-17 в 18 06 06" src="https://github.com/user-attachments/assets/f62f1b2f-1922-4db5-b3ed-e11f4eaea565" />
+
+
+**Шаг 3-5.** Создал ветку `feature/uppercase`, переключился на неё. `git status` показал `On branch feature/uppercase`.
+
+
+**Шаг 6-7.** Изменил `greeting.txt` на `HELLO`, закоммитил.
+
+**Шаг 8.** `git branch` показал две ветки: `main` и `* feature/uppercase`.
+
+
+**Шаг 9.** `git log --oneline --graph --all` показал развилку между main и feature/uppercase.
+<img width="360" height="48" alt="Снимок экрана — 2026-12-17 в 18 03 46" src="https://github.com/user-attachments/assets/98e78ddf-1c63-4fec-afe2-97e39aaa4f58" />
+
+
+
+**Шаг 10-12.** Переключился в main. `cat greeting.txt` показал `hello`. `git diff feature/uppercase` показал разницу между `hello` и `HELLO`.
+<img width="531" height="399" alt="Снимок экрана — 2026-12-17 в 18 04 55" src="https://github.com/user-attachments/assets/385e330f-fb60-4b69-b3f3-a0274e621cba" />
+
+<img width="424" height="281" alt="Снимок экрана — 2026-12-17 в 18 05 37" src="https://github.com/user-attachments/assets/2cb740ec-eac0-4836-ae06-60f2a668e6b9" />
+
+
+**Шаг 13-14.** Выполнил `git merge feature/uppercase`. Произошёл **Fast-Forward merge** — Git просто передвинул указатель main вперёд, merge-commit не создавался. `cat greeting.txt` теперь показывает `HELLO`.
+<img width="477" height="163" alt="Снимок экрана — 2026-12-17 в 18 06 06" src="https://github.com/user-attachments/assets/45879ad9-c2cc-45f4-b244-8af282ad1f12" />
+
+
+**Шаг 15.** Удалил ветку: `git branch -d feature/uppercase`.
+
+**Шаг 16.** Сливал mybranch в main: `git merge mybranch`. Создан merge-commit, так как ветки давно разошлись.
+
+**Шаг 17.** `git log --oneline --graph --all` показывает полную историю: все ветки слились в main.
+<img width="557" height="286" alt="Снимок экрана — 2026-12-17 в 18 15 36" src="https://github.com/user-attachments/assets/681c2df7-62d1-41bd-9c21-735288f6fc8b" />
+
+
+**Шаг 18-19.** Запушил изменения: `git push`.
