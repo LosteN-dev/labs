@@ -1,4 +1,5 @@
-// Bubble sort function
+#include <stdio.h>
+
 void bubble_sort(int arr[], int n) {
     for (int i = 0; i < n - 1; i++) {
         for (int j = 0; j < n - i - 1; j++) {
@@ -10,5 +11,10 @@ void bubble_sort(int arr[], int n) {
         }
     }
 }
-// This is bubble sort by LosteN-dev
-// Updated on Dec 17
+
+int main() {
+    int a[] = {4, 0};
+    int n = 3;
+    bubble_sort(a, n);
+    return 0;
+}
