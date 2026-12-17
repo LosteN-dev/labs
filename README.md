@@ -149,3 +149,54 @@
 
 
 **Шаг 18-19.** Запушил изменения: `git push`.
+
+
+## Оценка 5: Разрешение Merge Conflicts
+
+### Конфликт 1: file.txt
+В ветке branch1 создан файл file.txt с текстом "This is a relevant fact".
+
+
+В main создан тот же файл с текстом "This is an indispensable truth!".
+<img width="410" height="104" alt="Снимок экрана — 2026-12-17 в 18 26 12" src="https://github.com/user-attachments/assets/8565aeaa-6ac6-4ffd-8013-8885daa7e5a1" />
+
+
+При git merge branch1 возник конфликт, так как обе ветки изменили один файл.
+<img width="574" height="287" alt="Снимок экрана — 2026-12-17 в 18 31 08" src="https://github.com/user-attachments/assets/4e6d907d-a689-4e6d-aef5-eb2c75c84778" />
+
+<img width="500" height="408" alt="Снимок экрана — 2026-12-17 в 18 32 38" src="https://github.com/user-attachments/assets/15390bb2-5443-4a9a-8d7a-2079ec16ed5d" />
+
+<img width="451" height="103" alt="Снимок экрана — 2026-12-17 в 19 19 25" src="https://github.com/user-attachments/assets/bab6ac82-82bb-4c70-a891-ebd821576c3c" />
+
+
+
+<img width="610" height="189" alt="Снимок экрана — 2026-12-17 в 19 21 14" src="https://github.com/user-attachments/assets/eb3f06aa-8c41-4097-b4f3-a943242383ef" />
+
+
+
+
+Конфликт разрешён вручную: удалены маркеры <<<<<<< ======= >>>>>>>,
+тексты объединены в одну строку.
+<img width="525" height="229" alt="Снимок экрана — 2026-12-17 в 19 21 49" src="https://github.com/user-attachments/assets/d568e690-2caf-4531-8a12-7186392c4232" />
+
+
+<img width="405" height="463" alt="Снимок экрана — 2026-12-17 в 19 22 32" src="https://github.com/user-attachments/assets/d4240306-7fb9-4861-babd-fa285949f9d7" />
+
+
+### Конфликт 2: mergesort.py
+В main создан mergesort.py с кодом base.py (заготовка).
+В ветке Mergesort-Impl файл заменён на реализацию из righty.py
+(переменная fourth).
+В main файл заменён на реализацию из lefty.py (переменная last).
+При слиянии возник конфликт в функции merge_sort4.
+<img width="559" height="445" alt="Снимок экрана — 2026-12-17 в 19 25 47" src="https://github.com/user-attachments/assets/8a015afc-f9ca-4f64-80ed-cff8e4a09723" />
+
+Решение: оставлена реализация с переменной last как более читаемая.
+
+
+После разрешения конфликта код проверен — сортировка работает корректно.
+<img width="538" height="293" alt="Снимок экрана — 2026-12-17 в 19 26 11" src="https://github.com/user-attachments/assets/2c61fe3f-2105-46cf-913c-6824b5ef87e4" />
+
+
+<img width="854" height="71" alt="Снимок экрана — 2026-12-17 в 19 26 34" src="https://github.com/user-attachments/assets/3a4afbf9-2dfa-441a-9448-eda02c31b7f2" />
+
